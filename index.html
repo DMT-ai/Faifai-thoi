@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Fire 2D: Lửa Chùa Tử Chiến</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="ui-layer">
+        <!-- Main menu / Sảnh chờ -->
+        <div id="lobby" class="screen active">
+            <div class="header">
+                <h1>TỬ CHIẾN 2D</h1>
+                <p>10vs10 Bot Mode</p>
+            </div>
+            
+            <div class="lobby-content">
+                <div class="panel weapon-panel">
+                    <h3>Vũ Khí</h3>
+                    <div id="weapon-display">Đang chọn: AK-47</div>
+                    <button class="btn" id="btn-upgrade">Nâng cấp Súng (Tăng Damage)</button>
+                    <select id="weapon-select">
+                        <option value="AK47">AK-47 (Dame to, giật)</option>
+                        <option value="MP40">MP40 (Tốc bắn cao, tầm gần)</option>
+                        <option value="AWM">AWM (Bắn tỉa, 1 hit)</option>
+                    </select>
+                </div>
+                
+                <div class="panel settings-panel">
+                    <h3>Cài Đặt Phím Đạo</h3>
+                    <div class="setting-row">
+                        <label>Bắn:</label>
+                        <button class="key-bind-btn" id="bind-shoot">Chuột Trái</button>
+                    </div>
+                    <div class="setting-row">
+                        <label>Bom Keo:</label>
+                        <button class="key-bind-btn" id="bind-gloo">E</button>
+                    </div>
+                    <div class="setting-row">
+                        <label>Lên / Xuống / Trái / Phải:</label>
+                        <button class="key-bind-btn" id="bind-up">W</button>
+                        <button class="key-bind-btn" id="bind-down">S</button>
+                        <button class="key-bind-btn" id="bind-left">A</button>
+                        <button class="key-bind-btn" id="bind-right">D</button>
+                    </div>
+                    <p class="instruction">Nhấn vào nút để đổi phím. Move chuột để ngắm.</p>
+                </div>
+            </div>
+
+            <div class="matchmaking">
+                <button class="btn btn-large btn-start" id="btn-start">GHÉP TRẬN</button>
+            </div>
+        </div>
+
+        <!-- In-Game HUD -->
+        <div id="hud" class="screen">
+            <div class="top-nav">
+                <div class="team-score blue-team">Phe Ta: <span id="team1-alive">10</span></div>
+                <div class="timer">Thời gian: <span id="game-timer">00:00</span></div>
+                <div class="team-score red-team">Phe Địch: <span id="team2-alive">10</span></div>
+            </div>
+            
+            <div class="bottom-hud">
+                <div class="hp-bar-container">
+                    <div class="hp-text">HP: <span id="player-hp">200</span>/200</div>
+                    <div class="hp-bar"><div class="hp-fill" id="player-hp-fill"></div></div>
+                </div>
+                <div class="ammo-info">
+                    Đạn: <span id="player-ammo">30</span>
+                </div>
+                <div class="gloo-info">
+                    Keo: <span id="player-gloo">3</span>
+                </div>
+                <button class="btn" id="btn-quit" style="margin-left:auto;">Rời Trận</button>
+            </div>
+
+            <!-- Kill Feed -->
+            <div id="kill-feed"></div>
+
+            <!-- Game Over Screen Details -->
+            <div id="game-over-modal" class="hidden">
+                <h1 id="game-result">CHIẾN THẮNG</h1>
+                <button class="btn btn-large" id="btn-back-lobby">VỀ SẢNH</button>
+            </div>
+        </div>
+    </div>
+
+    <canvas id="gameCanvas"></canvas>
+
+    <script src="app.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
